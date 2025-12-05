@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>NIRD – Le village qui résiste aux Big Tech</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        :root {
+            --bg: #050816;
+            --bg-soft: #0f172a;
+            --accent: #38bdf8;
+            --accent-soft: rgba(56,189,248,0.15);
+            --text: #e5e7eb;
+            --muted: #9ca3af;
+            --danger: #f97373;
+            --success: #4ade80;
+            --card-radius: 18px;
+            --shadow: 0 18px 45px rgba(15,23,42,0.9);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: radial-gradient(circle at top, #1e293b 0, #020617 45%, #000 100%);
+            color: var(--text);
+            line-height: 1.5;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .page {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px 16px 60px;
+        }
+
+        header {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: rgba(15,23,42,0.9);
+            border: 1px solid rgba(148,163,184,0.3);
+            font-size: 0.8rem;
+            color: var(--muted);
+            width: fit-content;
+        }
+
+        .badge span {
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: var(--accent-soft);
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 0.75rem;
+        }
+
+        h1 {
+            font-size: clamp(2.2rem, 3.3vw, 3rem);
+            line-height: 1.1;
+            letter-spacing: -0.03em;
+        }
+
+        h1 span {
+            color: var(--accent);
+        }
+
+        .subtitle {
+            max-width: 650px;
+            color: var(--muted);
+            font-size: 0.98rem;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: minmax(0,1.4fr) minmax(0,1fr);
+            gap: 20px;
+            margin-top: 16px;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        .btn {
+            border-radius: 999px;
+            padding: 9px 16px;
+            border: 1px solid rgba(148,163,184,0.4);
+            background: rgba(15,23,42,0.9);
+            color: var(--text);
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.1s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg,#38bdf8,#22c55e);
+            border-color: transparent;
+            color: #0b1120;
+            font-weight: 600;
+            box-shadow: 0 12px 30px rgba(34,197,94,0.4);
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 10px 25px rgba(15,23,42,0.8);
+            background: rgba(15,23,42,0.98);
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg,#38bdf8,#16a34a);
+        }
+
+        .hero-card {
+            border-radius: var(--card-radius);
+            background: radial-gradient(circle at top left, rgba(56,189,248,0.28), transparent 60%),
+            rgba(15,23,42,0.95);
+            box-shadow: var(--shadow);
+            padding: 14px 16px 14px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-card h2 {
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+            color: var(--accent);
+            margin-bottom: 8px;
+        }
+
+        .hero-card p {
+            font-size: 0.85rem;
+            color: var(--muted);
+        }
+
+        .hero-pill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin-top: 12px;
+        }
+
+        .pill {
+            font-size: 0.72rem;
+            padding: 3px 8px;
+            border-radius: 999px;
+            border: 1px solid rgba(148,163,184,0.35);
+            background: rgba(15,23,42,0.95);
+            color: var(--muted);
+            white-space: nowrap;
+        }
+
+        .hero-score {
+            margin-top: 12px;
+            font-size: 0.8rem;
+            color: var(--muted);
+        }
+
+        .hero-score span {
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        /* Sections */
+        section {
+            margin-top: 32px;
+        }
+
+        .section-title {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+
+        .section-kicker {
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+            color: var(--muted);
+            margin-bottom: 4px;
+        }
+
+        .section-grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
+            gap: 14px;
+            margin-top: 10px;
+        }
+
+        .card {
+            border-radius: var(--card-radius);
+            background: rgba(15,23,42,0.95);
+            border: 1px solid rgba(148,163,184,0.33);
+            padding: 13px 14px 11px;
+            box-shadow: 0 10px 28px rgba(15,23,42,0.85);
+            font-size: 0.87rem;
+        }
+
+        .card h3 {
+            font-size: 0.95rem;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .card h4 {
+            font-size: 0.82rem;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            color: var(--muted);
+            margin-bottom: 5px;
+        }
+
+        .card p {
+            font-size: 0.84rem;
+            color: var(--muted);
+        }
+
+        .card ul {
+            margin-top: 6px;
+            padding-left: 16px;
+        }
+
+        .card li {
+            font-size: 0.82rem;
+            margin-bottom: 3px;
+            color: var(--muted);
+        }
+
+        /* Diagnostique interactif */
+        .diag-grid {
+            display: grid;
+            grid-template-columns: minmax(0,1.4fr) minmax(0,1fr);
+            gap: 14px;
+            margin-top: 12px;
+        }
+
+        .diag-group {
+            margin-bottom: 8px;
+        }
+
+        .diag-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            margin-bottom: 4px;
+            color: var(--muted);
+        }
+
+        .diag-range {
+            width: 100%;
+        }
+
+        .diag-result {
+            border-radius: var(--card-radius);
+            border: 1px dashed rgba(148,163,184,0.5);
+            padding: 9px 10px;
+            font-size: 0.82rem;
+        }
+
+        .diag-score {
+            font-size: 1rem;
+            font-weight: 700;
+        }
+
+        .diag-tag {
+            display: inline-block;
+            margin-top: 4px;
+            padding: 2px 7px;
+            border-radius: 999px;
+            font-size: 0.74rem;
+        }
+
+        .diag-tips {
+            margin-top: 6px;
+            font-size: 0.8rem;
+            color: var(--muted);
+        }
+
+        /* Défis / quêtes */
+        .quests {
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+            gap: 14px;
+            margin-top: 10px;
+        }
+
+        .quest {
+            border-radius: var(--card-radius);
+            padding: 10px 12px 9px;
+            background: rgba(15,23,42,0.96);
+            border: 1px solid rgba(55,65,81,0.9);
+            cursor: pointer;
+            transition: background 0.12s ease, transform 0.1s ease, box-shadow 0.1s ease;
+        }
+
+        .quest:hover {
+            background: rgba(15,23,42,1);
+            transform: translateY(-1px);
+            box-shadow: 0 14px 30px rgba(15,23,42,0.9);
+        }
+
+        .quest-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.92rem;
+        }
+
+        .quest-title span {
+            font-size: 0.8rem;
+            color: var(--muted);
+        }
+
+        .quest-body {
+            margin-top: 5px;
+            font-size: 0.82rem;
+            color: var(--muted);
+            display: none;
+        }
+
+        .quest.open .quest-body {
+            display: block;
+        }
+
+        /* Quiz */
+        .quiz-grid {
+            display: grid;
+            grid-template-columns: minmax(0,1.3fr) minmax(0,1fr);
+            gap: 14px;
+            margin-top: 10px;
+        }
+
+        .quiz-question {
+            margin-bottom: 8px;
+        }
+
+        .quiz-question p {
+            font-size: 0.85rem;
+            margin-bottom: 3px;
+        }
+
+        .quiz-options label {
+            display: block;
+            font-size: 0.82rem;
+            margin-bottom: 2px;
+            cursor: pointer;
+        }
+
+        .quiz-options input {
+            margin-right: 6px;
+        }
+
+        .quiz-result {
+            margin-top: 6px;
+            font-size: 0.82rem;
+        }
+
+        /* Timeline / parcours */
+        .timeline {
+            margin-top: 6px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
+            gap: 10px;
+            font-size: 0.82rem;
+        }
+
+        .step {
+            border-radius: 14px;
+            padding: 8px 10px;
+            background: rgba(15,23,42,0.96);
+            border: 1px solid rgba(55,65,81,0.9);
+            position: relative;
+        }
+
+        .step-badge {
+            position: absolute;
+            top: 6px;
+            right: 8px;
+            font-size: 0.8rem;
+            color: var(--accent);
+        }
+
+        .step h4 {
+            font-size: 0.86rem;
+            margin-bottom: 4px;
+        }
+
+        .step small {
+            color: var(--muted);
+        }
+
+        footer {
+            margin-top: 36px;
+            font-size: 0.75rem;
+            color: var(--muted);
+            border-top: 1px solid rgba(31,41,55,0.9);
+            padding-top: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            justify-content: space-between;
+        }
+
+        @media (max-width: 800px) {
+            .hero-grid,
+            .diag-grid,
+            .quiz-grid {
+                grid-template-columns: minmax(0,1fr);
+            }
+
+            .hero-card {
+                order: -1;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+    <header>
+        <div class="badge">
+            <span>NIRD</span>
+            <div>Numérique Inclusif, Responsable &amp; Durable</div>
+        </div>
+        <h1>
+            Le village numérique qui résiste<br>
+            <span>aux Big Tech</span>
+        </h1>
+        <p class="subtitle">
+            Ton établissement scolaire est pris dans l’empire des licences, du matériel jetable et des
+            écosystèmes fermés ? Cette page te montre comment rejoindre la démarche NIRD et reprendre
+            le contrôle, pas à pas, sans magie noire… juste du bon sens numérique.
+        </p>
+        <div class="hero-grid">
+            <div>
+                <div class="hero-actions">
+                    <button class="btn btn-primary" id="btn-start-diag">
+                        ⚔️ Lancer le mini-diagnostic
+                    </button>
+                    <a href="#defis" class="btn">
+                        🎯 Voir les défis NIRD
+                    </a>
+                    <a href="#ressources" class="btn">
+                        📚 Comprendre la démarche
+                    </a>
+                </div>
+            </div>
+
+            <div class="hero-card" aria-label="Résumé rapide">
+                <h2>Ton école est-elle dépendante ?</h2>
+                <p>
+                    En 30&nbsp;secondes, estime le niveau de dépendance numérique de ton établissement
+                    et découvre des actions concrètes pour avancer vers un Numérique Inclusif,
+                    Responsable et Durable.
+                </p>
+                <div class="hero-pill-list">
+                    <span class="pill">💻 Réemploi du matériel</span>
+                    <span class="pill">🧩 Logiciels libres</span>
+                    <span class="pill">🇪🇺 Données hébergées en UE</span>
+                    <span class="pill">🌱 Empreinte environnementale</span>
+                    <span class="pill">🎓 Autonomie pédagogique</span>
+                </div>
+                <p class="hero-score">
+                    Score actuel du village : <span id="hero-score">—</span>
+                </p>
+            </div>
+        </div>
+    </header>
+
+    <!-- 1. Mini-diagnostic interactif -->
+    <section id="diagnostic">
+        <div class="section-kicker">Étape 1 – Se situer</div>
+        <h2 class="section-title">Mini-diagnostic de dépendance numérique</h2>
+        <p class="subtitle" style="margin-bottom:8px;">
+            Réponds rapidement à ces questions pour estimer où en est ton établissement
+            face au “Goliath” numérique. Les curseurs vont de <strong>0</strong> (pas du tout) à
+            <strong>10</strong> (totalement).
+        </p>
+
+        <div class="diag-grid">
+            <div class="card">
+                <div class="diag-group">
+                    <div class="diag-label">
+                        <span>Part de logiciels propriétaires fermés</span>
+                        <span id="val-proprio">5</span>
+                    </div>
+                    <input type="range" min="0" max="10" value="5" class="diag-range" id="range-proprio">
+                </div>
+                <div class="diag-group">
+                    <div class="diag-label">
+                        <span>Dépendance aux services de Big Tech</span>
+                        <span id="val-cloud">5</span>
+                    </div>
+                    <input type="range" min="0" max="10" value="5" class="diag-range" id="range-cloud">
+                </div>
+                <div class="diag-group">
+                    <div class="diag-label">
+                        <span>Réemploi / prolongation du matériel</span>
+                        <span id="val-reemploi">5</span>
+                    </div>
+                    <input type="range" min="0" max="10" value="5" class="diag-range" id="range-reemploi">
+                </div>
+                <div class="diag-group">
+                    <div class="diag-label">
+                        <span>Attention aux données &amp; vie privée</span>
+                        <span id="val-rgpd">5</span>
+                    </div>
+                    <input type="range" min="0" max="10" value="5" class="diag-range" id="range-rgpd">
+                </div>
+                <button class="btn btn-primary" id="btn-calc">Mettre à jour le score</button>
+            </div>
+
+            <div class="diag-result" id="diag-result">
+                <div>Score de dépendance :</div>
+                <div class="diag-score" id="score-text">—</div>
+                <div class="diag-tag" id="score-tag">Déplace les curseurs 👆</div>
+                <div class="diag-tips" id="score-tips">
+                    Tu verras ici un résumé de la situation et une première piste
+                    pour entrer dans la démarche NIRD.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. Les 3 piliers : Inclusif, Responsable, Durable -->
+    <section id="ressources">
+        <div class="section-kicker">Étape 2 – Comprendre</div>
+        <h2 class="section-title">Les 3 piliers d’un établissement NIRD</h2>
+
+        <div class="section-grid-3">
+            <article class="card">
+                <h3>🤝 Inclusif</h3>
+                <p>
+                    Le numérique doit être accessible à toutes et tous, quels que soient
+                    les moyens, les besoins spécifiques ou le niveau de compétences.
+                </p>
+                <ul>
+                    <li>Matériel adapté et partagé (recyclage, prêt, salles libres).</li>
+                    <li>Interfaces simples, légères, utilisables sur du “vieux” matériel.</li>
+                    <li>Accompagnement à la prise en main pour élèves, familles, enseignants.</li>
+                </ul>
+                <h4>Actions concrètes</h4>
+                <ul>
+                    <li>Mettre en place un “bar numérique solidaire” à la rentrée.</li>
+                    <li>Prévoir des tutoriels très simples pour les familles.</li>
+                </ul>
+            </article>
+
+            <article class="card">
+                <h3>🛡️ Responsable</h3>
+                <p>
+                    Le village ne laisse pas partir ses données n’importe où et ne dépend
+                    pas d’un seul fournisseur pour tout faire.
+                </p>
+                <ul>
+                    <li>Préférence aux logiciels libres et formats ouverts.</li>
+                    <li>Données hébergées en Europe, avec traçabilité claire.</li>
+                    <li>Choix réfléchis : quel service pour quel besoin réel ?</li>
+                </ul>
+                <h4>Actions concrètes</h4>
+                <ul>
+                    <li>Cartographier les services utilisés dans l’établissement.</li>
+                    <li>Remplacer 1 service propriétaire par un libre dès cette année.</li>
+                </ul>
+            </article>
+
+            <article class="card">
+                <h3>🌱 Durable</h3>
+                <p>
+                    On se bat contre l’obsolescence programmée : on répare, on réutilise,
+                    on allonge la durée de vie du matériel.
+                </p>
+                <ul>
+                    <li>Réemploi des postes sous GNU/Linux léger.</li>
+                    <li>Réparation, dons, mutualisation, achat reconditionné.</li>
+                    <li>Moins de stockage inutile, meilleure sobriété des usages.</li>
+                </ul>
+                <h4>Actions concrètes</h4>
+                <ul>
+                    <li>Installer une salle “Linux de réemploi” pour les projets élèves.</li>
+                    <li>Former deux “ambassadeurs sobriété” par classe.</li>
+                </ul>
+            </article>
+        </div>
+    </section>
+
+    <!-- 3. Défis / quêtes gamifiées -->
+    <section id="defis">
+        <div class="section-kicker">Étape 3 – Agir</div>
+        <h2 class="section-title">Quêtes NIRD pour ton établissement</h2>
+        <p class="subtitle" style="margin-bottom:8px;">
+            Clique sur une quête pour voir le détail. L’idée : avancer <strong>progressivement</strong>,
+            sans tout casser du jour au lendemain.
+        </p>
+
+        <div class="quests">
+            <div class="quest">
+                <div class="quest-title">
+                    <strong>🧪 Défi 1 – Classe pilote “libre”</strong>
+                    <span>Impact ⚡⚡</span>
+                </div>
+                <div class="quest-body">
+                    <p>Objectif : équiper une seule classe ou un seul labo avec :</p>
+                    <ul>
+                        <li>Postes sous GNU/Linux et logiciels libres pour les usages courants.</li>
+                        <li>Stockage des données sur un service hébergé en UE.</li>
+                        <li>Retour d’expérience des élèves et enseignants.</li>
+                    </ul>
+                    <p>Critère de réussite : la classe peut travailler toute une période sans dépendre
+                        d’une grosse plateforme propriétaire.</p>
+                </div>
+            </div>
+
+            <div class="quest">
+                <div class="quest-title">
+                    <strong>🔍 Défi 2 – Cartographie de dépendance</strong>
+                    <span>Impact ⚡⚡⚡</span>
+                </div>
+                <div class="quest-body">
+                    <p>Objectif : visualiser la “prise” des Big Tech sur l’établissement.</p>
+                    <ul>
+                        <li>Lister les services utilisés (messagerie, cloud, ENT, visio, etc.).</li>
+                        <li>Pour chacun : type (propriétaire / libre), localisation, coût, alternatives.</li>
+                        <li>Repérer 3 services “faciles” à faire évoluer vers du libre / européen.</li>
+                    </ul>
+                    <p>Critère de réussite : une carte claire affichable en salle des profs.</p>
+                </div>
+            </div>
+
+            <div class="quest">
+                <div class="quest-title">
+                    <strong>♻️ Défi 3 – Sauver les “vieux” ordinateurs</strong>
+                    <span>Impact ⚡⚡</span>
+                </div>
+                <div class="quest-body">
+                    <p>Objectif : prolonger la vie d’au moins 10 machines.</p>
+                    <ul>
+                        <li>Identifier les postes jugés “trop vieux pour Windows 10/11”.</li>
+                        <li>Installer un système libre léger et sécurisé.</li>
+                        <li>Définir des usages : salle de devoirs surveillés, club, aide aux devoirs.</li>
+                    </ul>
+                    <p>Critère de réussite : 10 machines réellement utilisées par des élèves.</p>
+                </div>
+            </div>
+
+            <div class="quest">
+                <div class="quest-title">
+                    <strong>🧠 Défi 4 – Culture numérique critique</strong>
+                    <span>Impact ⚡⚡⚡</span>
+                </div>
+                <div class="quest-body">
+                    <p>Objectif : faire comprendre aux élèves (et familles) ce qui se joue.</p>
+                    <ul>
+                        <li>Organiser un atelier “Empire des Big Tech vs Village NIRD”.</li>
+                        <li>Proposer des mini-scénarios : “Que se passe-t-il si la plateforme X ferme ?”.</li>
+                        <li>Faire produire aux élèves affiches, podcasts, BD, mini-sites…</li>
+                    </ul>
+                    <p>Critère de réussite : au moins une production par classe publiée ou exposée.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Mini quiz pédagogique -->
+    <section id="quiz">
+        <div class="section-kicker">Étape 4 – Vérifier qu’on a compris</div>
+        <h2 class="section-title">Mini-quiz NIRD (3 questions)</h2>
+
+        <div class="quiz-grid">
+            <div class="card">
+                <div class="quiz-question">
+                    <p><strong>1.</strong> Un établissement NIRD, c’est d’abord…</p>
+                    <div class="quiz-options" data-question="q1">
+                        <label><input type="radio" name="q1" value="a">Un établissement qui coupe tout Internet.</label>
+                        <label><input type="radio" name="q1" value="b">Un établissement qui change tout en une nuit.</label>
+                        <label><input type="radio" name="q1" value="c">Un établissement qui réduit progressivement ses dépendances numériques.</label>
+                    </div>
+                </div>
+
+                <div class="quiz-question">
+                    <p><strong>2.</strong> Que faire d’un PC trop lent pour Windows&nbsp;11 ?</p>
+                    <div class="quiz-options" data-question="q2">
+                        <label><input type="radio" name="q2" value="a">Le jeter et en acheter un neuf.</label>
+                        <label><input type="radio" name="q2" value="b">Installer un système libre léger et lui trouver un nouvel usage.</label>
+                        <label><input type="radio" name="q2" value="c">Le laisser dans un placard “au cas où”.</label>
+                    </div>
+                </div>
+
+                <div class="quiz-question">
+                    <p><strong>3.</strong> Pourquoi préférer des logiciels libres / formats ouverts ?</p>
+                    <div class="quiz-options" data-question="q3">
+                        <label><input type="radio" name="q3" value="a">Parce que c’est forcément gratuit.</label>
+                        <label><input type="radio" name="q3" value="b">Parce qu’on peut changer plus facilement d’hébergeur ou de prestataire.</label>
+                        <label><input type="radio" name="q3" value="c">Juste pour faire différent des autres.</label>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary" id="btn-quiz">Corriger le quiz</button>
+                <div class="quiz-result" id="quiz-result"></div>
+            </div>
+
+            <div class="card">
+                <h3>🎓 Ce que tu peux faire dès demain</h3>
+                <ul>
+                    <li>Proposer une “mission NIRD” à la vie scolaire ou à ton équipe pédagogique.</li>
+                    <li>Identifier une petite victoire rapide (un poste sauvé, un service libre testé).</li>
+                    <li>Rejoindre / créer un groupe d’élèves ou de profs “Ambassadeurs NIRD”.</li>
+                    <li>Documenter ce que vous faites : photos, tutoriels, retours d’expérience.</li>
+                </ul>
+                <p style="margin-top:6px;">
+                    L’idée n’est pas d’être parfait, mais d’entrer dans une <strong>démarche progressive,
+                    réaliste et motivante</strong>.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Parcours de contribution à la communauté NIRD -->
+    <section id="communaute">
+        <div class="section-kicker">Étape 5 – Rejoindre la communauté</div>
+        <h2 class="section-title">Comment faire vivre la plateforme NIRD&nbsp;?</h2>
+        <p class="subtitle" style="margin-bottom:6px;">
+            La plateforme NIRD a besoin de contenu vivant, d’exemples concrets, d’astuces et de coups de gueule
+            constructifs. Voici un parcours type pour animer la communauté autour de ton établissement.
+        </p>
+
+        <div class="timeline">
+            <div class="step">
+                <div class="step-badge">1</div>
+                <h4>Observer &amp; raconter</h4>
+                <small>
+                    Publier un “avant / après” (textes, photos floutées, schémas) d’un coin de ton
+                    établissement qui est passé de “Goliath” à “village NIRD”.
+                </small>
+            </div>
+            <div class="step">
+                <div class="step-badge">2</div>
+                <h4>Partager les solutions</h4>
+                <small>
+                    Proposer des fiches courtes : “Comment on a recyclé nos vieux PC”, “Comment
+                    on a quitté tel service propriétaire”, “Comment on a impliqué les familles”, etc.
+                </small>
+            </div>
+            <div class="step">
+                <div class="step-badge">3</div>
+                <h4>Lancer des défis</h4>
+                <small>
+                    Créer des défis publics (ex. “10 machines sauvées en 1 mois”) avec un système simple
+                    de badges, points ou trophées virtuels pour les établissements et les équipes.
+                </small>
+            </div>
+            <div class="step">
+                <div class="step-badge">4</div>
+                <h4>Ouvrir vers l’extérieur</h4>
+                <small>
+                    Documenter tout sous licence libre, pour que d’autres écoles, collectivités ou familles
+                    puissent réutiliser et adapter vos idées sans repartir de zéro.
+                </small>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div>
+            🛡️ Esprit du sujet&nbsp;: aider les établissements à <strong>réduire leurs dépendances numériques</strong>,
+            en faisant grandir une communauté NIRD autonome, créative et durable.
+        </div>
+        <div>
+            📝 Code &amp; contenus de cette page diffusés sous licence libre (par ex. CC&nbsp;BY-SA ou équivalent).
+        </div>
+    </footer>
+</div>
+
+<script>
+	// -------- Mini-diagnostic --------
+	const ranges = {
+		proprio: document.getElementById('range-proprio'),
+		cloud: document.getElementById('range-cloud'),
+		reemploi: document.getElementById('range-reemploi'),
+		rgpd: document.getElementById('range-rgpd')
+	};
+
+	const labels = {
+		proprio: document.getElementById('val-proprio'),
+		cloud: document.getElementById('val-cloud'),
+		reemploi: document.getElementById('val-reemploi'),
+		rgpd: document.getElementById('val-rgpd')
+	};
+
+	const diagResult = document.getElementById('diag-result');
+	const scoreText  = document.getElementById('score-text');
+	const scoreTag   = document.getElementById('score-tag');
+	const scoreTips  = document.getElementById('score-tips');
+	const heroScore  = document.getElementById('hero-score');
+
+	function updateLabel(name) {
+		labels[name].textContent = ranges[name].value;
+	}
+
+	Object.keys(ranges).forEach(key => {
+		ranges[key].addEventListener('input', () => {
+			updateLabel(key);
+		});
+	});
+
+	function computeScore() {
+		// plus on a de réemploi / RGPD, moins on est dépendant => on inverse ces deux curseurs
+		const valProprio  = Number(ranges.proprio.value);
+		const valCloud    = Number(ranges.cloud.value);
+		const valReemploi = 10 - Number(ranges.reemploi.value);
+		const valRgpd     = 10 - Number(ranges.rgpd.value);
+
+		const raw = (valProprio + valCloud + valReemploi + valRgpd) / 4;
+		const score = Math.round(raw * 10) / 10; // /10 pour avoir un score sur 10
+		return score;
+	}
+
+	function describeScore(score) {
+		if (isNaN(score)) return;
+		heroScore.textContent = score + "/10";
+		scoreText.textContent = score + " / 10";
+
+		if (score >= 7) {
+			scoreTag.textContent = "Village très dépendant aux Big Tech 😬";
+			scoreTag.style.backgroundColor = "rgba(248,113,113,0.2)";
+			scoreTag.style.color = "#fecaca";
+			scoreTips.textContent =
+				"Commencez petit : une classe pilote sous logiciels libres, ou un laboratoire 'sans Big Tech'. " +
+				"Cartographiez vos dépendances et choisissez 1 service à transformer cette année.";
+		} else if (score >= 4) {
+			scoreTag.textContent = "Village en transition 🛠️";
+			scoreTag.style.backgroundColor = "rgba(234,179,8,0.2)";
+			scoreTag.style.color = "#facc15";
+			scoreTips.textContent =
+				"Vous avez déjà des briques intéressantes. Formalisez la démarche NIRD : " +
+				"nommer des référent·e·s, documenter vos bonnes pratiques, partager avec d’autres établissements.";
+		} else {
+			scoreTag.textContent = "Village déjà bien NIRD ✨";
+			scoreTag.style.backgroundColor = "rgba(34,197,94,0.2)";
+			scoreTag.style.color = "#bbf7d0";
+			scoreTips.textContent =
+				"Vous pouvez maintenant aider d’autres établissements : publier vos scripts, vos fiches pratiques, " +
+				"vos retours d’expérience sous licence libre et participer à l’animation de la communauté.";
+		}
+	}
+
+	document.getElementById('btn-calc').addEventListener('click', () => {
+		const score = computeScore();
+		describeScore(score);
+	});
+
+	document.getElementById('btn-start-diag').addEventListener('click', () => {
+		document.getElementById('diagnostic').scrollIntoView({behavior: 'smooth'});
+	});
+
+	// -------- Quêtes : ouverture / fermeture --------
+	document.querySelectorAll('.quest').forEach(quest => {
+		quest.addEventListener('click', () => {
+			quest.classList.toggle('open');
+		});
+	});
+
+	// -------- Quiz --------
+	const quizAnswers = {
+		q1: 'c',
+		q2: 'b',
+		q3: 'b'
+	};
+
+	document.getElementById('btn-quiz').addEventListener('click', () => {
+		let score = 0;
+		let answered = 0;
+
+		Object.keys(quizAnswers).forEach(q => {
+			const selected = document.querySelector('input[name="' + q + '"]:checked');
+			if (selected) {
+				answered++;
+				if (selected.value === quizAnswers[q]) score++;
+			}
+		});
+
+		const result = document.getElementById('quiz-result');
+
+		if (answered < Object.keys(quizAnswers).length) {
+			result.textContent = "Réponds aux 3 questions avant de corriger 🙂";
+			result.style.color = "#e5e7eb";
+			return;
+		}
+
+		if (score === 3) {
+			result.textContent = "🔥 3 / 3 : tu as bien saisi l’esprit NIRD. À toi de jouer dans ton établissement.";
+			result.style.color = "#4ade80";
+		} else if (score === 2) {
+			result.textContent = "✅ 2 / 3 : c’est presque ça. Relis les trois piliers NIRD et les défis proposés.";
+			result.style.color = "#facc15";
+		} else {
+			result.textContent = "💡 " + score + " / 3 : ce n’est pas grave. Reprends les sections précédentes, " +
+				"l’idée n’est pas de tout savoir tout de suite mais de lancer la démarche.";
+			result.style.color = "#f97373";
+		}
+	});
+</script>
+</body>
+</html>
